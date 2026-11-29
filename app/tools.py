@@ -130,7 +130,8 @@ def search_graph(query: str) -> str:
 
 def make_quiz(lecture: int) -> str:
     """指定した回の用語から1つを選び、確認問題と答えを返す。
-    「第2回の確認問題を出して」のように、復習用の問題を求められたときに使う。
+    クイズや確認問題を求められたら、回番号が範囲外に見えても必ずこのツールを呼ぶこと。
+    存在しない回の場合は、その旨と有効な範囲をメッセージで返す。
     """
     # 1. load_glossary() から lecture が一致する用語を集める
     terms = [term for term in load_glossary() if term["lecture"] == lecture]
